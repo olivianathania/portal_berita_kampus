@@ -113,5 +113,5 @@ langsung di `/login`.
 
 | Nama | NIM |
 |---|---|
-| (Siti Atsiilah Maisaan Nurhaeni) | (10124057) |
-| (Olivia Nathania Sipayung) | (10124087) |
+| Siti Atsiilah Maisaan Nurhaeni | 10124057 |
+| Olivia Nathania Sipayung | 10124087 |
