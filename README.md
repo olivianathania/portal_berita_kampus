@@ -1,58 +1,117 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Portal Berita Kampus
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web portal berita berbasis Laravel, dibuat sebagai **Tugas Pengganti UTS** mata kuliah pemrograman web.
 
-## About Laravel
+## Deskripsi Aplikasi
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Portal Berita Kampus adalah aplikasi untuk mengelola dan menampilkan berita kampus.
+Pengunjung dapat membaca berita dan memberi komentar tanpa perlu login, sedangkan
+pengelola (admin) mengelola kategori, penulis, artikel, dan komentar melalui halaman
+admin yang dilindungi login.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Permasalahan yang diselesaikan: pengelolaan berita yang sebelumnya tidak terpusat
+menjadi satu sistem yang terstruktur (artikel, kategori, penulis, dan komentar tersimpan
+di database) dengan pemisahan jelas antara halaman publik dan halaman admin.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Fitur Utama
 
-## Learning Laravel
+**Halaman publik (tanpa login)**
+- Daftar berita yang berstatus *terbit*, dengan pagination (9 berita per halaman)
+- Pencarian berdasarkan judul dan filter berdasarkan kategori
+- Halaman detail berita beserta berita terkait (kategori yang sama)
+- Form komentar pengunjung dengan validasi dan pembatasan 5 komentar per menit per IP
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+**Halaman admin (wajib login)**
+- Login dan logout (pendaftaran akun dinonaktifkan)
+- Dashboard: jumlah artikel, penulis, kategori, komentar, serta artikel dan komentar terbaru
+- CRUD **Kategori**, **Penulis**, dan **Artikel** (status draft/terbit, tanggal terbit)
+- Kelola **Komentar** (melihat dan menghapus komentar)
+- Kategori atau penulis yang masih dipakai artikel tidak dapat dihapus
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Struktur Database
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+| Tabel | Kolom utama |
+|---|---|
+| `users` | name, email, password (akun admin) |
+| `kategoris` | nama_kategori (unik), deskripsi |
+| `penulis` | nama, email (unik), bio |
+| `artikels` | kategori_id, penulis_id, judul, isi, status, tanggal_terbit |
+| `komentars` | artikel_id, nama_pengomentar, isi_komentar |
 
-## Agentic Development
+Relasi antartabel:
+- Satu **kategori** memiliki banyak **artikel**
+- Satu **penulis** memiliki banyak **artikel**
+- Satu **artikel** memiliki banyak **komentar**
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Teknologi yang Digunakan
 
-```bash
-composer require laravel/boost --dev
+- Laravel 13 dan PHP 8.3
+- MySQL
+- Blade Template
+- Bootstrap 5 dan Laravel UI (autentikasi)
+- Vite dan Node.js (build aset)
 
-php artisan boost:install
-```
+## Cara Menjalankan Aplikasi
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Prasyarat: PHP 8.3 atau lebih baru, Composer, Node.js dan npm, serta MySQL.
 
-## Contributing
+1. Clone repository dan masuk ke foldernya:
+   ```bash
+   git clone https://github.com/USERNAME/portal-berita-kampus.git
+   cd portal-berita-kampus
+   ```
+2. Install dependensi:
+   ```bash
+   composer install
+   npm install
+   ```
+3. Salin file konfigurasi, lalu buat application key:
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+   (Di Windows CMD gunakan `copy .env.example .env`.)
+4. Buat database kosong bernama `portal_berita` di MySQL, lalu sesuaikan pengaturan
+   database di file `.env`:
+   ```
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=portal_berita
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
+5. Jalankan migration dan seeder:
+   ```bash
+   php artisan migrate --seed
+   ```
+6. Build aset dan jalankan server:
+   ```bash
+   npm run build
+   php artisan serve
+   ```
+7. Buka `http://127.0.0.1:8000`.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+**Akun admin demo** (dibuat oleh seeder, hanya untuk pengujian):
 
-## Code of Conduct
+- Email: `adminkampus@gmail.com`
+- Password: `password123`
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Halaman admin dapat dibuka lewat tombol **Login Admin** di pojok kanan atas, atau
+langsung di `/login`.
 
-## Security Vulnerabilities
+## Keamanan Dasar
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+- Proteksi CSRF (`@csrf`) pada seluruh form
+- Route admin dilindungi middleware `auth`
+- Validasi input pada seluruh form (wajib diisi, format email, panjang teks, data unik)
+- Output di Blade di-escape secara otomatis
+- Pembatasan laju (throttle) pada pengiriman komentar
+- File `.env` tidak disertakan di repository
 
-## License
+## Anggota Kelompok
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| Nama | NIM |
+|---|---|
+| (Siti Atsiilah Maisaan Nurhaeni) | (10124057) |
+| (Olivia Nathania Sipayung) | (10124087) |
