@@ -23,10 +23,10 @@
             @forelse ($komentars as $komentar)
                 <tr>
                     <td>{{ $loop->iteration }}</td>
-                    <td>{{ $komentar->artikel->judul }}</td>
+                    <td>{{ $komentar->artikel->judul ?? '(artikel dihapus)' }}</td>
                     <td>{{ $komentar->nama_pengomentar }}</td>
                     <td>{{ $komentar->isi_komentar }}</td>
-                    <td>{{ $komentar->created_at->format('d/m/Y H:i') }}</td>
+                    <td>{{ $komentar->created_at?->format('d/m/Y H:i') }}</td>
                     <td>
                         <form action="{{ route('komentar.destroy', $komentar) }}" method="POST"
                               onsubmit="return confirm('Yakin hapus komentar ini?')">

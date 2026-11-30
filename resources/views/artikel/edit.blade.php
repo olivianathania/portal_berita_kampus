@@ -67,7 +67,7 @@
             <label for="tanggal_terbit" class="form-label">Tanggal Terbit (opsional)</label>
             <input type="date" name="tanggal_terbit" id="tanggal_terbit"
                    class="form-control @error('tanggal_terbit') is-invalid @enderror"
-                   value="{{ old('tanggal_terbit', $artikel->tanggal_terbit) }}">
+                   value="{{ old('tanggal_terbit', $artikel->tanggal_terbit?->format('Y-m-d')) }}"
             @error('tanggal_terbit')<div class="invalid-feedback">{{ $message }}</div>@enderror
         </div>
 

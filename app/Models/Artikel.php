@@ -9,6 +9,10 @@ class Artikel extends Model
     protected $fillable = [
         'kategori_id', 'penulis_id', 'judul', 'isi', 'status', 'tanggal_terbit',
     ];
+	
+	protected $casts = [
+    'tanggal_terbit' => 'date',
+	];
 
     public function kategori()
     {

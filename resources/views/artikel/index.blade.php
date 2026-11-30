@@ -40,7 +40,7 @@
                             <span class="badge bg-secondary">Draft</span>
                         @endif
                     </td>
-                    <td>{{ $artikel->tanggal_terbit ?? '-' }}</td>
+                    <td>{{ $artikel->tanggal_terbit?->format('d/m/Y') ?? '-' }}</td>
                     <td>
                         <a href="{{ route('artikel.edit', $artikel) }}" class="btn btn-sm btn-warning">Ubah</a>
                         <form action="{{ route('artikel.destroy', $artikel) }}" method="POST" class="d-inline"
